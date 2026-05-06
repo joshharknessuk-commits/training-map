@@ -13,7 +13,8 @@
     "format:write": "prettier --write .",
     "sync:gyms": "tsx scripts/syncGyms.ts",
     "sync:geodata": "tsx scripts/syncGeodata.ts",
-    "export:gyms": "node scripts/exportGyms.mjs"
+    "export:gyms": "node scripts/exportGyms.mjs",
+    "enrich:gyms": "tsx scripts/enrichGyms.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

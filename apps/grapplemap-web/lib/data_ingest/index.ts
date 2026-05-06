@@ -15,3 +15,6 @@ export * from './scraper';
 export * from './schema';
 export * from './storage';
 export * from './types';
+
+export * from './enrichPipeline';
+export * from './enrichment-schema';
