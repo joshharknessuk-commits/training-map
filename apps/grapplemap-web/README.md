@@ -162,3 +162,21 @@ bjj-london-map/
 - Tailwind classes keep the control panel simple and lightweight; customise them in `app/globals.css` or the respective component files if desired.
 - Coverage polygons are memoised per gym + radius to reduce repeated Turf computations.
 # training-map
+
+## Gym enrichment pipeline (hybrid + auditable)
+
+Run targeted enrichment from official gym websites:
+
+```bash
+pnpm enrich:gyms --limit=20 --max-pages=8 --dry-run
+pnpm enrich:gyms --gym-id=<uuid> --force-llm
+pnpm enrich:gyms --stale-only --skip-llm
+```
+
+Pipeline behavior:
+- Shallow crawl of high-signal internal pages (5-10 pages configurable).
+- Deterministic extraction first (email/phone/social/keywords).
+- Per-field evidence storage with confidence, source URL, content hash, and method.
+- Idempotent evidence and review item writes via DB unique indexes + upsert safeguards.
+- LLM step can be skipped and is hash-gated (only run when content changes, unless forced).
+- Public-safe publishing only applies approved/high-confidence safe fields automatically.
